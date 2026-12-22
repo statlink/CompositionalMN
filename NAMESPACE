@@ -1,0 +1,9 @@
+#useDynLib(Compositional, .registration = TRUE)
+
+importFrom("Compositional", alfa)
+importFrom("graphics", "abline", "lines", "axis")
+importFrom("MixMatrix", matrixmixture, dmatrixnorm)
+importFrom("Rfast", rowMaxs, Log, rowsums)
+
+exportPattern("^[[:alpha:]]+")
+exportPattern("^[^\\.]")

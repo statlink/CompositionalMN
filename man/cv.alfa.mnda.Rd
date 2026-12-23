@@ -119,5 +119,5 @@ z <- matrix( aperm(y, c(1, 3, 2)), ncol = dm[2] )     ## (p * n) x D
 z <- z / rowSums(z)
 y <- aperm( array(z, dim = dm[c(1, 3, 2)]), c(1, 3, 2) )
 ina <- rep(1:2, each = 50)
-mod <- cv.alfa.mnlda(y, y, ina, a = seq(0, 1, by = 0.1) )
+mod <- cv.alfa.mnda(y, y, ina, a = seq(0, 1, by = 0.1) )
 }

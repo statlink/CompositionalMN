@@ -10,7 +10,7 @@ Mixture model selection with the \eqn{\alpha}-transformation using BIC/ICL.
 
 \usage{
 bic.alfa.mnmix(y, G = 1:5, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1,
-nstart = 10, maxiter = 1000, tol = 1e-4 graph = TRUE)
+nstart = 10, maxiter = 1000, tol = 1e-4, graph = TRUE)
 }
 
 \arguments{
@@ -18,7 +18,7 @@ nstart = 10, maxiter = 1000, tol = 1e-4 graph = TRUE)
 An array where each matrix contains compositional data without zero values.
 }
 \item{G}{
-A vector with the number of clusters to consider.
+A vector with the number of possible clusters to consider.
 }
 \item{a}{
 The value of the power transformation, it has to be between -1 and 1.

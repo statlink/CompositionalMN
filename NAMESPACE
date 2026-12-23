@@ -1,6 +1,7 @@
 #useDynLib(Compositional, .registration = TRUE)
 
 importFrom("Compositional", alfa)
+importFrom("CompositionalPDA", makefolds)
 importFrom("graphics", abline, lines, axis, points)
 importFrom("MixMatrix", matrixmixture, dmatrixnorm)
 importFrom("Rfast", rowMaxs, Log, rowsums)

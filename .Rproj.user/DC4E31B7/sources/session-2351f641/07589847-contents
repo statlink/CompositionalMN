@@ -1,0 +1,15 @@
+Package: CompositionalMN
+Type: Package
+Title: Compositional Data Analysis Using the Matrix Normal Distribution
+Version: 1.0
+Date: 2026-12-23
+Authors@R: person("Michail", "Tsagris", role = c("aut", "cre"), email = "mtsagris@uoc.gr")
+Author: Michail Tsagris [aut, cre]
+Maintainer: Michail Tsagris <mtsagris@uoc.gr>
+Depends: R (>= 4.0)
+Imports: Compositional, CompositionalPDA, MixMatrix, Rfast, stats
+Description: Functions to perform model-based clustering and discriminant analysis
+    for compositional data by fitting the matrix normal or the matrix t distribution,
+    using the alpha-transformation. References include: Tsagris M.T., Preston S. and Wood A.T.A. (2011) <doi:10.48550/arXiv.1106.1451>,
+    and Thompson G.Z. et al. (2019) <doi:10.1080/10618600.2019.1696208>.
+License: GPL (>= 2)

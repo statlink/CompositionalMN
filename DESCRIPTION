@@ -7,7 +7,7 @@ Authors@R: person("Michail", "Tsagris", role = c("aut", "cre"), email = "mtsagri
 Author: Michail Tsagris [aut, cre]
 Maintainer: Michail Tsagris <mtsagris@uoc.gr>
 Depends: R (>= 4.0)
-Imports: Compositional, MixMatrix, Rfast, stats
+Imports: Compositional, CompositionalPDA, MixMatrix, Rfast, stats
 Description: Functions to perform model-based clustering and discriminant analysis
     for compositional data by fitting the matrix normal or the matrix t distribution,
     using the alpha-transformation. References include: Tsagris M.T., Preston S. and Wood A.T.A. (2011) <doi:10.48550/arXiv.1106.1451>,

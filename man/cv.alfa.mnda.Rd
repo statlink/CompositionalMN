@@ -69,6 +69,13 @@ The optimal value of \eqn{\alpha}.
 }
 
 \references{
+Thompson G. Z., Maitra R., Meeker W. Q. and Bastawros A. F. (2020).
+Classification with the matrix-variate-t distribution.
+Journal of Computational and Graphical Statistics, 29(3): 668--674.
+
+Viroli C. (2011). Finite Mixtures of Matrix Normal Distributions for Classifying Three-Way Data.
+Statistics and Computing 21 (4): 511--22.
+
 Friedman Jerome, Trevor Hastie and Robert Tibshirani (2009).
 The elements of statistical learning, 2nd edition. Springer, Berlin
 

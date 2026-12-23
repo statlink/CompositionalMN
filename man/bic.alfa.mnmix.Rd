@@ -1,7 +1,7 @@
 \name{bic.alfa.mnmix}
 \alias{bic.alfa.mnmix}
 \title{
-Mixture model selection with the \eqn{\alpha}-transformation using BIC/ICL
+Mixture model selection with the alpha-transformation using BIC/ICL
 }
 
 \description{

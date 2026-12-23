@@ -1,4 +1,4 @@
-alfa.mnqda <- function(ynew, y, ina, a, model = "normal", nu = 1) {
+alfa.mnqda <- function(ynew, y, ina, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1) {
 
   if ( any(y == 0) )  stop("the data contain zeros, so the log-likelihood cannot be computed")
   p <- dim(y)[1]  ;  D <- dim(y)[2]  ;  n <- dim(y)[3]  ;  d <- D - 1

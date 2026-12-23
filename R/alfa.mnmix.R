@@ -46,7 +46,7 @@ alfa.mnmix <- function(y, g, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1,
   ## means, U and V of each cluster, mixing proportions, and alpha if estimated
   npar <- g * ( p * d + p * (p + 1)/2 + d * (d + 1)/2 - 1 ) + g - 1 + (length(a) > 1)
   bic <-  -2 * best.ll + npar * log(n)
-  cl <- max.col(mod$mod$posterior, ties.method = "first")
+  cl <- max.col(mod$posterior, ties.method = "first")
 
   list(alfa = best.a, loglik = best.ll, bic = bic, cl = cl, mod = best)
 }

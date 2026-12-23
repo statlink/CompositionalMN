@@ -1,10 +1,10 @@
 #useDynLib(Compositional, .registration = TRUE)
 
 importFrom("Compositional", alfa)
-importFrom("graphics", "abline", "lines", "axis")
+importFrom("graphics", abline, lines, axis, points)
 importFrom("MixMatrix", matrixmixture, dmatrixnorm)
 importFrom("Rfast", rowMaxs, Log, rowsums)
-importFrom("stats", kmeans)
+importFrom("stats", kmeans, predict)
 
 exportPattern("^[[:alpha:]]+")
 exportPattern("^[^\\.]")

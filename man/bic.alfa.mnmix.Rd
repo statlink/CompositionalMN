@@ -88,9 +88,19 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 }
 
 \examples{
-\donttest{
-x <- as.matrix( iris[, 1:4] )
-x <- x / rowSums(x)
-}
+y1 <- MixMatrix::rmatrixnorm(
+n = 50, mean = matrix(c(10, 5, 10, 5, 10, 15), nrow = 2),
+L = matrix(c(2, 1, 0, .1), nrow = 2), list = FALSE)
+y2 <- MixMatrix::rmatrixnorm(
+n = 50, mean = matrix(c(11, 6, 11, 6, 11, 14), nrow = 2),
+L = matrix(c(2, 1, 0, .1), nrow = 2), list = FALSE)
+y1 <- abs(y1)
+y2 <- abs(y2)
+y <- array(c(y1, y2), dim = c(dim(y1)[1:2], dim(y1)[3] + dim(y2)[3]))
+dm <- dim(y)
+z <- matrix( aperm(y, c(1, 3, 2)), ncol = dm[2] )     ## (p * n) x D
+z <- z / rowSums(z)
+y <- aperm( array(z, dim = dm[c(1, 3, 2)]), c(1, 3, 2) )
+mod <- bic.alfa.mnmix(y, G = 1:3, a = c(0, 0.5, 1))
 }
 

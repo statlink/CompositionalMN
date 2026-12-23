@@ -4,6 +4,7 @@ importFrom("Compositional", alfa)
 importFrom("graphics", "abline", "lines", "axis")
 importFrom("MixMatrix", matrixmixture, dmatrixnorm)
 importFrom("Rfast", rowMaxs, Log, rowsums)
+importFrom("stats", kmeans)
 
 exportPattern("^[[:alpha:]]+")
 exportPattern("^[^\\.]")

@@ -14,7 +14,7 @@ Compositional Data Analysis Using the Matrix Normal Distribution and the \eqn{\a
 Package: \tab CompositionalMN\cr
 Type: \tab Package\cr
 Version: \tab 1.0 \cr
-Date: \tab 2026-12-22\cr
+Date: \tab 2026-12-23\cr
 License: \tab GPL-2\cr
 }
 }

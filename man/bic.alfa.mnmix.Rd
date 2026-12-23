@@ -9,13 +9,13 @@ Mixture model selection with the \eqn{\alpha}-transformation using BIC/ICL.
 }
 
 \usage{
-bic.alfa.mnmix(x, G, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1,
+bic.alfa.mnmix(y, G, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1,
 nstart = 10, maxiter = 1000, tol = 1e-4 graph = TRUE)
 }
 
 \arguments{
 \item{y}{
-A matrix with the compositional data.
+An array where each matrix contains compositional data without zero values.
 }
 \item{g}{
 How many clusters to create.
@@ -47,9 +47,8 @@ A boolean variable, TRUE or FALSE specifying whether a graph should be drawn or 
 }
 
 \details{
-The \eqn{\alpha}-transformation is applied to the compositional data first, and
-then mixtures of multivariate Gaussian distributions are fitted. BIC or ICL is
-used to decide on the optimal model and number of components.
+The \eqn{\alpha}-transformation is applied and then a matrix normal or matrix t
+mixture model is fitted. BIC or ICL is used to identify the number of components.
 }
 
 \value{
@@ -92,7 +91,6 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 \donttest{
 x <- as.matrix( iris[, 1:4] )
 x <- x / rowSums(x)
-bic.alfamixnorm(x, 1:3, a = c(0.5, 1), graph = TRUE)
 }
 }
 

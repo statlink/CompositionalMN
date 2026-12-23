@@ -15,7 +15,7 @@ nstart = 10, maxiter = 1000, tol = 1e-4)
 
 \arguments{
 \item{y}{
-A matrix with the compositional data.
+An array where each matrix contains compositional data without zero values.
 }
 \item{g}{
 How many clusters to create.
@@ -44,22 +44,24 @@ The tolerance value to terminate the EM algorithm.
 }
 
 \details{
-A log-ratio transformation is applied and then a Gaussian mixture model is constructed.
+The \eqn{\alpha}-transformation is applied and then a matrix normal or matrix t
+mixture model is fitted.
 }
 
 \value{
 A list including:
-\item{mu}{
-A matrix where each row corresponds to the mean vector of each cluster.
+\item{alfa}{
+The optimal vlaue of \eqn{\alpha} selected.
 }
-\item{su}{
-An array containing the covariance matrix of each cluster.
+\item{loglik}{
+The log-likelihod of the model.
 }
-\item{prob}{
-The estimated mixing probabilities.
+\item{bic}{
+The BIC of the model.
 }
-\item{est}{
-The estimated cluster membership values.
+\item{mod}{
+The output of the matrix normal or matrix t model based clustering as returned by
+the package \bold{MixMatrix}.
 }
 }
 
@@ -94,8 +96,6 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 \donttest{
 x <- as.matrix(iris[, 1:4])
 x <- x/ rowSums(x)
-mod1 <- alfa.mix.norm(x, 3, 0.4, model = "EII" )
-mod2 <- alfa.mix.norm(x, 4, 0.7, model = "VII")
 }
 }
 

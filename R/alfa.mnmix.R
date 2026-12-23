@@ -1,5 +1,6 @@
 alfa.mnmix <- function(y, g, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1, nstart = 10,
                        maxiter = 1000, tol = 1e-4) {
+  if ( any(y == 0) )  stop("the data contain zeros, so the log-likelihood cannot be computed")
   p <- dim(y)[1]  ;  D <- dim(y)[2]  ;  n <- dim(y)[3]  ;  d <- D - 1
   ll <- rep( -Inf, length(a) )
   names(ll) <- a
@@ -15,9 +16,19 @@ alfa.mnmix <- function(y, g, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1,
       jac <- jac + trans$sa
     }
 
+    ## k-means starting values, computed here because MixMatrix reshapes the array wrongly
+    init <- NULL
+    if ( nstart == 0 ) {
+      km <- kmeans( t( matrix(x, ncol = n) ), g, nstart = 10 )
+      init <- list( centers = array( t(km$centers), dim = c(p, d, g) ),
+                    U = array( diag(p), dim = c(p, p, g) ) )
+    }
+
+    ## miniter is necessary, otherwise MixMatrix may stop after only 5 iterations
     for ( j in 1:max(1, nstart) ) {
-      mod <- try( MixMatrix::matrixmixture(x, K = g, model = model, nu = nu, iter = maxiter, tolerance = tol,
-                                           convergence = FALSE, centermethod = method), silent = TRUE )
+      mod <- try( MixMatrix::matrixmixture(x, K = g, init = init, model = model, nu = nu,
+                                           iter = maxiter, tolerance = tol, convergence = FALSE,
+                                           miniter = min(100, maxiter), centermethod = method), silent = TRUE )
       if ( inherits(mod, "try-error") )  next
       l <- .mix.loglik(mod, x) + jac
       if ( is.finite(l) ) {
@@ -34,7 +45,7 @@ alfa.mnmix <- function(y, g, a = seq(-1, 1, by = 0.1), model = "normal", nu = 1,
   npar <- g * ( p * d + p * (p + 1)/2 + d * (d + 1)/2 - 1 ) + g - 1 + (length(a) > 1)
   bic <-  -2 * best.ll + npar * log(n)
 
-  list(alfa = best.a, loglik = ll, npar = npar, bic = bic, mod = best)
+  list(alfa = best.a, loglik = ll, bic = bic, mod = best)
 }
 
 

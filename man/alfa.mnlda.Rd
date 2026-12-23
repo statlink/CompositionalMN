@@ -73,7 +73,7 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 %}
 
 \seealso{
-\code{\link{bic.alfamixnorm}
+\code{\link{cv.alfa.mnda}, \link{alfa.mnmix}
 }
 }
 

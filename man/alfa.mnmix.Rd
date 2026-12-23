@@ -91,7 +91,7 @@ R implementation and documentation: Michail Tsagris \email{mtsagris@uoc.gr}.
 %}
 
 \seealso{
-\code{\link{bic.alfamixnorm}
+\code{\link{bic.alfa.mnmix}, \link{alfa.mnlda}
 }
 }
 
